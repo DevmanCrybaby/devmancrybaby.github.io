@@ -1,150 +1,124 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marcos Paulo CV</title>
-
-    <!-- Google font  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,700;1,100;1,300;1,400;1,700&display=swap"
-        rel="stylesheet">
-
-    <!-- font-awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12151d">
+<meta name="description" content="Portfólio de Marcos Paulo, com projetos Android em Kotlin, Jetpack Compose e protótipos de produtividade.">
+<link rel="canonical" href="https://devmancrybaby.github.io/">
+<title>Marcos Paulo | Desenvolvimento Android</title>
+<style>
+:root{color-scheme:dark;--bg:#12151d;--panel:#191e29;--line:#343d4c;--text:#f5f5f0;--muted:#b6bfcc;--mint:#adf4d5;--lilac:#c7b9fc;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 var(--sans)}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible{outline:2px solid var(--mint);outline-offset:5px;border-radius:3px}
+.wrap{width:min(1100px,calc(100% - 5rem));margin-inline:auto}
+.skip{position:fixed;z-index:5;top:.75rem;left:.75rem;transform:translateY(-180%);background:var(--mint);color:var(--bg);padding:.6rem 1rem}
+.skip:focus{transform:none}
+.top{border-bottom:1px solid var(--line)}
+.bar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:inline-flex;align-items:center;gap:.75rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.mark{color:var(--mint);font:700 .88rem var(--mono);display:grid;place-items:center;width:36px;height:36px;border:1px solid #55776b;border-radius:10px;background:#222f30}
+nav{display:flex;align-items:center;gap:1.5rem}
+nav a,.footer a{text-decoration:none}
+nav a:hover,.footer a:hover{text-decoration:underline;color:var(--mint)}
+.hero{display:grid;grid-template-columns:1fr minmax(0,.77fr);align-items:center;gap:clamp(2rem,5vw,5.25rem);padding-block:clamp(4rem,7.7vw,7.3rem) clamp(3.5rem,6vw,5.75rem)}
+.eyebrow{font:600 .78rem/1.45 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mint);margin:0 0 1rem}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(3.2rem,6.1vw,6.3rem);line-height:.98;letter-spacing:-.075em;margin-bottom:1.35rem}
+.lead{color:var(--muted);font-size:clamp(1.02rem,1.6vw,1.24rem);max-width:31rem;margin-bottom:1.65rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.55rem 1rem;border-radius:8px;font-weight:700;text-decoration:none;border:1px solid var(--line)}
+.button.primary{background:var(--mint);color:#17231e;border-color:transparent}
+.button.primary:hover{background:#d2fbe9}
+.button.secondary:hover{border-color:var(--mint);color:var(--mint)}
+.board{border:1px solid var(--line);border-radius:15px;overflow:hidden;margin:0;box-shadow:0 18px 50px #06091066;background:#171b25}
+.board-top{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:0.8rem 1rem;border-bottom:1px solid var(--line);font:500 .72rem var(--mono);letter-spacing:.06em;color:var(--muted)}
+.dots{display:flex;gap:5px}.dots i{width:6px;height:6px;border-radius:50%;background:#657189}.dots i:last-child{background:var(--mint)}
+.board svg{display:block;width:100%;height:auto;background:#191f2b}
+.projects{border-top:1px solid var(--line);padding-block:3.1rem 4rem;scroll-margin-top:1rem}
+h2{font-size:clamp(2rem,4vw,3rem);line-height:1.06;letter-spacing:-.05em;margin-bottom:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(1.2rem,3vw,2rem)}
+.card-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+.icon{display:grid;place-items:center;width:46px;height:46px;border:1px solid #625582;border-radius:11px;color:var(--lilac);background:#302642}
+.icon.mint{color:var(--mint);background:#233b37;border-color:#446e63}
+.kind{font:.74rem var(--mono);color:var(--muted);text-align:right}
+h3{font-size:1.55rem;letter-spacing:-.035em;line-height:1.15;margin-bottom:.5rem}
+.card p{color:var(--muted);margin-bottom:1rem}
+.tags{display:flex;list-style:none;flex-wrap:wrap;gap:.4rem;padding:0;margin:0 0 1.3rem}
+.tags li{border:1px solid var(--line);border-radius:5px;padding:.18rem .5rem;font:.74rem/1.45 var(--mono);color:#d7dfeb}
+.card-link{margin-top:auto;color:var(--mint);font-weight:650;padding-block:.35rem}
+.about{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1rem 2rem;padding-block:3.1rem}
+.about h2{margin:0}
+.about .copy{color:var(--muted);max-width:38rem;margin:0}
+.footer{border-top:1px solid var(--line)}
+.footer .bar{font-size:.9rem;color:var(--muted)}
+@media(max-width:800px){.wrap{width:calc(100% - 3rem)}.hero{grid-template-columns:1fr;gap:2rem;padding-top:3.4rem}.board{max-width:34rem;width:100%}}
+@media(max-width:530px){.wrap{width:calc(100% - 2rem)}.bar{min-height:64px}.brand{font-size:.86rem;gap:.45rem}.mark{width:30px;height:30px;font-size:.75rem}nav{gap:.7rem;font-size:.85rem}.hero{padding-bottom:2.8rem}.grid,.about{grid-template-columns:1fr}.projects,.about{padding-block:2.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-    <main class="resume-contents">
-        <section class="left-section">
-            <div class="left-section-contents">
-                <div class="profile">
-                    <img src="img/profile-image.jpg" alt="Profile image" class="profile-image">
-                    <p class="name">Marcos Paulo</p>
-                    <p class="profession">Software Engineer</p>
-                </div>
-                <div class="contact-info">
-                    <p class="left-title">Contato</p>
-                    <ul>
-                        <li><i class="fa fa-phone"></i>+55 64 99999-1111</li>
-                        <li><i class="fa fa-envelope"></i>daniel@gmail.com</li>
-                        <li><i class="fa fa-globe"></i>www.daniel.com</li>
-                        <li><i class="fa fa-github"></i>drsantos20</li>
-                    </ul>
-                </div>
-                <div class="skills">
-                    <p class="left-title">Skills</p>
-                    <ul>
-                        <li>
-                            <p>HTML, CSS, JavaScript, Java, C++, Git & GitHub</p>
-                        </li>
-                        <li>
-                            <p>Java, C++, Git & GitHub</p>
-                        </li>
-                        <li>
-                            <p>Linux</p>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="right-section">
-            <div class="right-section-contents">
-                <section class="about gap">
-                    <div class="right-title">Sobre Mim</div>
-                    <p class="about-me-contents">
-                        Olá sou o Marcos Paulo.<br>
-                        <br> Um pouco mais sobre o que faço
-                        <br> Quais são minhas competencias
-                    </p>
-                </section>
-
-                <section class="experience gap">
-                    <div class="right-title">Experiencia</div>
-                    <div class="experience-contents">
-                        <div class="exp-left">
-                            <p class="exp-company-name">Empresa 01</p>
-                            <p class="exp-time-period">2021-Present</p>
-                        </div>
-
-                        <div class="exp-right">
-                            <p class="exp-position">Engenheiro de Software</p>
-                            <p class="exp-desc">
-                                Descreva aqui as principais atividades da empresa 01
-                            </p>
-                        </div>
-
-                        <div class="exp-left">
-                            <p class="exp-company-name">Empresa 02</p>
-                            <p class="exp-time-period">2017-2021</p>
-                        </div>
-
-                        <div class="exp-right">
-                            <p class="exp-position">Engenheiro de Software</p>
-                            <p class="exp-desc">
-                                Descreva aqui as principais atividades da empresa 02
-                            </p>
-                        </div>
-                    </div>
-                </section>
-                <section class="education gap">
-                    <div class="right-title">Formação Academica</div>
-                    <div class="education-contents">
-                        <div class="education-left">
-                            <p class="education-school-name">PUC</p>
-                            <p class="education-time-period">2021~2023</p>
-                        </div>
-                        <div class="education-right">
-                            <p class="education-subject">Engenharia de Software</p>
-                            <p class="education-desc">Pós graduação em engenharia de software</p>
-                        </div>
-                        <div class="education-left">
-                            <p class="education-school-name">USP</p>
-                            <p class="education-time-period">2015~2018</p>
-                        </div>
-                        <div class="education-right">
-                            <p class="education-subject">Engenharia da Computação</p>
-                            <p class="education-desc">Graduação em engenharia da computação</p>
-                        </div>
-                    </div>
-                </section>
-                <section class="awards gap">
-                    <div class="right-title">Cursos</div>
-                    <div class="awards-contents">
-                        <div class="awards-left">
-                            <p class="awards-company-name">Elastic</p>
-                            <p class="awards-time-period">Junho de 2018</p>
-                        </div>
-                        <div class="awards-right">
-                            <p class="awards-name">Elasticsearch Engineer I & II</p>
-                            <p class="awards-desc">
-                                Curso sobre as principais ferramentas da stack da elastic...
-                            </p>
-                        </div>
-                    </div>
-                    <div class="awards-contents">
-                        <div class="awards-left">
-                            <p class="awards-company-name">Cloud Academy Inc.</p>
-                            <p class="awards-time-period">Novembro de 2021</p>
-                        </div>
-                        <div class="awards-right">
-                            <p class="awards-name">Docker in Depth</p>
-                            <p class="awards-desc">
-                                Curso sobre os principais comandos Docker...
-                            </p>
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </section>
-    </main>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="./" aria-label="Marcos Paulo, início"><span class="mark" aria-hidden="true">MP</span>Marcos Paulo</a>
+<nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a></nav>
+</div></header>
+<main id="conteudo" class="wrap">
+<section class="hero" aria-labelledby="intro">
+<div>
+<p class="eyebrow">Desenvolvimento Android</p>
+<h1 id="intro">Marcos Paulo</h1>
+<p class="lead">Desenvolvo apps e protótipos para Android, de utilitários simples a experiências de produtividade. Trabalho com Kotlin e Jetpack Compose.</p>
+<div class="actions"><a class="button primary" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://github.com/DevmanCrybaby">GitHub <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure class="board" aria-hidden="true">
+<div class="board-top"><span>LAB / ANDROID</span><span class="dots"><i></i><i></i><i></i></span></div>
+<svg viewBox="0 0 420 297" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#303949"/></pattern><linearGradient id="coin" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ece3ff"/><stop offset="1" stop-color="#aa91f5"/></linearGradient></defs>
+<path fill="url(#mesh)" d="M0 0h420v297H0z"/>
+<path d="M29 206h72l23-29h30m126-44h43l33-40h31M33 67h77l32 37h18m99 92h57l26 34h46" fill="none" stroke="#708783" stroke-dasharray="3 7" stroke-width="2"/>
+<g fill="#adf4d5"><circle cx="29" cy="206" r="4"/><circle cx="387" cy="93" r="4"/><circle cx="33" cy="67" r="4"/><circle cx="388" cy="230" r="4"/></g>
+<rect x="149" y="20" width="129" height="251" rx="21" fill="#0b0e15" opacity=".7" transform="translate(8 6)"/>
+<rect x="149" y="20" width="129" height="251" rx="21" fill="#222936" stroke="#7b879e" stroke-width="2"/>
+<rect x="158" y="29" width="111" height="233" rx="15" fill="#141923" stroke="#363e51"/>
+<path d="M199 38h28" stroke="#7b879e" stroke-width="3" stroke-linecap="round"/>
+<text x="213.5" y="64" fill="#c7d0df" font-family="monospace" font-size="9" text-anchor="middle" letter-spacing="1">CARA OU COROA</text>
+<circle cx="213.5" cy="125" r="42" fill="#27223e" stroke="#665584" stroke-dasharray="3 4"/>
+<circle cx="213.5" cy="125" r="34" fill="url(#coin)" stroke="#eee6ff" stroke-width="2"/>
+<circle cx="213.5" cy="125" r="27" fill="none" stroke="#5c4595" stroke-width="1.5"/>
+<path d="M214 104l5 14 14 6-14 6-5 15-5-15-15-6 15-6z" fill="#533a8b"/>
+<rect x="172" y="188" width="83" height="26" rx="6" fill="#adf4d5"/>
+<text x="213.5" y="204.5" fill="#14231d" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">GIRAR MOEDA</text>
+<path d="M178 233h22m28 0h22m-50 20h27" stroke="#65748f" stroke-width="2" stroke-linecap="round"/>
+</svg>
+</figure>
+</section>
+<section id="projetos" class="projects" aria-labelledby="titulo-projetos">
+<p class="eyebrow">Portfólio</p><h2 id="titulo-projetos">Projetos em destaque</h2>
+<div class="grid">
+<article class="card">
+<div class="card-top"><span class="icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.8"/><path d="M12 8.5v7m-3.5-3.5h7"/></svg></span><span class="kind">APP ANDROID</span></div>
+<h3>Cara ou Coroa</h3><p>Simulador de moeda com animação 3D, lançamentos individuais ou em lote e placar acumulado.</p>
+<ul class="tags" aria-label="Tecnologias"><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3</li></ul>
+<a class="card-link" href="https://github.com/DevmanCrybaby/cara-ou-coroa-app" aria-label="Ver código do Cara ou Coroa no GitHub">Ver código <span aria-hidden="true">↗</span></a>
+</article>
+<article class="card">
+<div class="card-top"><span class="icon mint" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.3 2.4 4.7-5M9 17h6"/></svg></span><span class="kind">PROTÓTIPO</span></div>
+<h3>Sistema</h3><p>Protótipo de produtividade que salva uma missão do dia e a exibe em um widget na tela inicial do Android.</p>
+<ul class="tags" aria-label="Tecnologias"><li>Kotlin</li><li>Widget Android</li></ul>
+<a class="card-link" href="https://github.com/DevmanCrybaby/Sistema" aria-label="Ver código do Sistema no GitHub">Ver código <span aria-hidden="true">↗</span></a>
+</article>
+</div>
+</section>
+<section id="sobre" class="about" aria-labelledby="titulo-sobre">
+<div><p class="eyebrow">Sobre mim</p><h2 id="titulo-sobre">Como desenvolvo</h2></div>
+<p class="copy">Gosto de começar pelo menor protótipo que já dá para usar. A partir dele, testo a interação e simplifico o que estiver atrapalhando. Hoje meu foco é criar utilitários Android e melhorar o processo de levar um app da ideia ao teste.</p>
+</section>
+</main>
+<footer class="footer"><div class="wrap bar"><span>Marcos Paulo</span><a href="https://github.com/DevmanCrybaby">github.com/DevmanCrybaby <span aria-hidden="true">↗</span></a></div></footer>
 </body>
-
 </html>
